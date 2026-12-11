@@ -342,12 +342,82 @@ function initializeServerDropdown() {
     }
 }
 
+
+/* ---------- ПЕРЕХОДЫ МЕЖДУ ГЛАВНОЙ И КОНТЕНТОМ ---------- */
+function initializeHeroScroll() {
+    const hero = document.querySelector('.hero');
+    const firstSection = document.querySelector('main > .section');
+
+    if (!hero || !firstSection || !window.matchMedia('(min-width: 769px)').matches) {
+        return;
+    }
+
+    let isAnimating = false;
+
+    function smoothScrollTo(position) {
+        isAnimating = true;
+
+        const prefersReducedMotion =
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        window.scrollTo({
+            top: position,
+            behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
+
+        const unlock = () => {
+            isAnimating = false;
+        };
+
+        if ('onscrollend' in window) {
+            window.addEventListener('scrollend', unlock, { once: true });
+        } else {
+            setTimeout(unlock, 1000);
+        }
+    }
+
+    function handleWheel(event) {
+        if (event.ctrlKey) return;
+
+        if (isAnimating) {
+            event.preventDefault();
+            return;
+        }
+
+        // Прокрутка вниз: переходим к первому разделу.
+        if (event.deltaY > 0 && window.scrollY <= 5) {
+            event.preventDefault();
+
+            const targetTop =
+                firstSection.getBoundingClientRect().top + window.scrollY;
+
+            smoothScrollTo(targetTop);
+            return;
+        }
+
+        // Прокрутка вверх: если заставка уже появилась,
+        // автоматически возвращаемся к её началу.
+        if (
+            event.deltaY < 0 &&
+            window.scrollY > 5 &&
+            hero.getBoundingClientRect().bottom > 0
+        ) {
+            event.preventDefault();
+            smoothScrollTo(0);
+        }
+    }
+
+    window.addEventListener('wheel', handleWheel, { passive: false });
+}
+
+
 /* ---------- ИНИЦИАЛИЗАЦИЯ ---------- */
 function initializeSite() {
     initializeModal();
     initializeSwipe();
     initializeGallery();
     initializeServerDropdown();
+    initializeHeroScroll();
 }
 
 if (document.readyState === 'loading') {
