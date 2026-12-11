@@ -3,188 +3,216 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Museum Space</title>
-    <link rel="stylesheet" href="style.css">
 
-    <!-- Фавикон -->
+    <title>Museum Space — программа для цифрового каталога музея</title>
+    <meta name="description" content="Museum Space — клиент-серверное приложение для ведения цифрового каталога музея. Просмотр и поиск экспонатов, работа с документами и медиафайлами, административное управление.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Ginerus">
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="canonical" href="https://ginerus.github.io/museum-site/">
+
+    <!-- Open Graph: информация для предпросмотра ссылки -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="Museum Space">
+    <meta property="og:title" content="Museum Space — программа для цифрового каталога музея">
+    <meta property="og:description" content="Клиент-серверное приложение для ведения цифрового каталога музея. Клиент WPF, сервер ASP.NET Core и база данных SQL Server.">
+    <meta property="og:url" content="https://ginerus.github.io/museum-site/">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Museum Space — программа для цифрового каталога музея">
+    <meta name="twitter:description" content="Клиент-серверное приложение для ведения цифрового каталога музея.">
+
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
-    
+    <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Структурированное описание программного продукта для поисковых систем -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Museum Space",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows",
+        "description": "Клиент-серверное приложение для ведения цифрового каталога музея. Включает клиентское приложение WPF и серверную часть на ASP.NET Core с использованием SQL Server.",
+        "url": "https://ginerus.github.io/museum-site/",
+        "codeRepository": "https://github.com/Ginerus/MuseumSpace",
+        "license": "https://github.com/Ginerus/MuseumSpace/blob/master/LICENSE"
+    }
+    </script>
 </head>
+
 <body>
+    <header class="hero">
+        <div class="hero-inner">
+            <img src="images/logo.png" class="logo" alt="Логотип Museum Space">
 
-<header class="hero">
-    <div class="hero-inner">
+            <h1>Museum Space</h1>
 
-        <img src="images/logo.png" class="logo" alt="logo">
+            <p class="subtitle">
+                Клиент-серверная система для ведения цифрового каталога музея<br>
+                WPF Client · ASP.NET Core Backend · SQL Server
+            </p>
 
-        <h1>
-            Museum Space
-        </h1>
+            <div class="buttons">
+                <a class="btn primary" href="https://github.com/Ginerus/MuseumSpace/releases" target="_blank" rel="noopener noreferrer">
+                    ⬇️ Скачать приложение
+                </a>
 
-        <p class="subtitle">
-            Информационная система школьного музея "Память времён"<br>
-            WPF клиент + ASP.NET Backend + SQL Server
-        </p>
-        
-        <div class="buttons">
-            <a class="btn primary" href="https://github.com/Ginerus/MuseumClientServerApp/releases/download/client-v1.0.1/MuseumSpaceSetup.exe">
-                ⬇️ Скачать приложение
-            </a>
-            
-            <div class="dropdown" id="serverDropdown">
-                <button class="btn server" type="button">
-                    🖥️ Скачать серверную часть
-                </button>
-                
-                <div class="dropdown-menu">
-                    <a href="https://github.com/Ginerus/MuseumClientServerApp/releases/download/server-v1.0.0/MuseumServer-win-x86.zip" class="dropdown-item">
-                        <span class="os-icon">🪟</span>
-                        <span>Windows x86 · .zip</span>
-                    </a>
-                <div class="dropdown-divider"></div>
-                <a href="https://github.com/Ginerus/MuseumClientServerApp/releases/download/server-v1.0.0/MuseumServer-linux-x64.zip" class="dropdown-item">
-                    <span class="os-icon">🐧</span>
-                    <span>Linux x64 · .zip</span>
+                <div class="dropdown" id="serverDropdown">
+                    <button class="btn server" type="button">
+                        🖥️ Скачать серверную часть
+                    </button>
+
+                    <div class="dropdown-menu">
+                        <a href="https://github.com/Ginerus/MuseumSpace/releases" class="dropdown-item" target="_blank" rel="noopener noreferrer">
+                            <span class="os-icon">🪟</span>
+                            <span>Windows x86 · .zip</span>
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <a href="https://github.com/Ginerus/MuseumSpace/releases" class="dropdown-item" target="_blank" rel="noopener noreferrer">
+                            <span class="os-icon">🐧</span>
+                            <span>Linux x64 · .zip</span>
+                        </a>
+                    </div>
+                </div>
+
+                <a class="btn ghost" href="https://github.com/Ginerus/MuseumSpace" target="_blank" rel="noopener noreferrer">
+                    📂 Исходный код
                 </a>
             </div>
         </div>
+    </header>
 
-    <a class="btn ghost" href="https://github.com/GInerus/MuseumClientServerApp">
-        📂 Исходный код
-    </a>
-</div>
+    <main>
+        <section class="section" id="about">
+            <h2>О проекте</h2>
+            <p>
+                Museum Space — клиент-серверное приложение для хранения, просмотра
+                и управления цифровой коллекцией музея. Программа объединяет
+                настольный клиент для Windows и серверную часть, которая обеспечивает
+                взаимодействие с данными.
+            </p>
+        </section>
+
+        <section class="section" id="features">
+            <h2>Возможности</h2>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="icon" aria-hidden="true">🖼️</div>
+                    <h3>Просмотр экспонатов</h3>
+                    <p>Каталог музейных экспонатов и просмотр подробной информации о них.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon" aria-hidden="true">🔎</div>
+                    <h3>Поиск</h3>
+                    <p>Поиск по цифровой коллекции музея.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon" aria-hidden="true">🛠️</div>
+                    <h3>Администрирование</h3>
+                    <p>Добавление и редактирование данных музейной коллекции.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon" aria-hidden="true">🔐</div>
+                    <h3>Авторизация</h3>
+                    <p>Авторизация администратора для доступа к функциям управления.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="architecture">
+            <h2>Архитектура</h2>
+
+            <div class="arch">
+                <div class="node">
+                    <img src="images/wpf.png" alt="">
+                    <span>WPF Client</span>
+                </div>
+
+                <div class="arrow" aria-hidden="true">→</div>
+
+                <div class="node">
+                    <img src="images/backend.png" alt="">
+                    <span>Backend API</span>
+                </div>
+
+                <div class="arrow" aria-hidden="true">→</div>
+
+                <div class="node">
+                    <img src="images/sql.png" alt="">
+                    <span>SQL Server</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="screenshots">
+            <h2>Скриншоты программы</h2>
+
+            <div class="gallery" id="galleryContainer">
+                <img src="images/screenshots/auth.png" alt="Окно авторизации Museum Space" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/about.png" alt="Окно информации о программе Museum Space" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/articles.png" alt="Раздел статей музейной системы" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/article_pdf.png" alt="Просмотр статьи в формате PDF" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/article_txt.png" alt="Просмотр текстовой статьи" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/article_docx.png" alt="Просмотр документа DOCX" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/add_article.png" alt="Добавление статьи" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/exhibits.png" alt="Каталог музейных экспонатов" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/exhibit_view.png" alt="Карточка музейного экспоната" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/add_exhibit.png" alt="Добавление музейного экспоната" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/delete_exhibit.png" alt="Удаление музейного экспоната" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/departments.png" alt="Список музейных отделов" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/department_view.png" alt="Просмотр музейного отдела" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/add_department.png" alt="Добавление музейного отдела" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/illustrations.png" alt="Галерея изображений музейной системы" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/illustration_view.png" alt="Просмотр изображения" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/upload_illustration.png" alt="Загрузка изображения" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/videos.png" alt="Раздел видеоматериалов" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/video_view.png" alt="Просмотр видеоматериала" loading="lazy" decoding="async" onclick="openModal(this)">
+                <img src="images/screenshots/upload_video.png" alt="Загрузка видеоматериала" loading="lazy" decoding="async" onclick="openModal(this)">
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button id="toggleGalleryBtn" class="btn primary" type="button" style="display: inline-block; cursor: pointer; border: none;">
+                    Показать все (<span id="hiddenCount"></span>)
+                </button>
+            </div>
+        </section>
+
+        <section class="section" id="technologies">
+            <h2>Технологии</h2>
+
+            <div class="tags">
+                <div class="tag"><img src="images/csharp.png" alt=""><span>C#</span></div>
+                <div class="tag"><img src="images/wpf.png" alt=""><span>WPF</span></div>
+                <div class="tag"><img src="images/aspnet.png" alt=""><span>ASP.NET Core</span></div>
+                <div class="tag"><img src="images/sql.png" alt=""><span>SQL Server</span></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 Museum Space · <a href="https://github.com/Ginerus/MuseumSpace" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </footer>
+
+    <!-- Модальное окно галереи. Идентификаторы и функции сохранены для script.js. -->
+    <div id="imgModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <button class="modal-prev" type="button" onclick="prevImage()" aria-label="Предыдущее изображение">&#10094;</button>
+        <img id="modalImg" class="modal-img" alt="Увеличенный скриншот Museum Space">
+        <button class="modal-next" type="button" onclick="nextImage()" aria-label="Следующее изображение">&#10095;</button>
     </div>
-</header>
 
-<section class="section">
-    <h2>О проекте</h2>
-    <p>
-        «Память времён» — клиент-серверная система школьного музея,
-        созданная для хранения и управления цифровой коллекцией экспонатов.
-    </p>
-</section>
-
-<section class="section">
-    <h2>Возможности</h2>
-
-    <div class="cards">
-        <div class="card">
-            <div class="icon">🖼️</div>
-            <h3>Просмотр экспонатов</h3>
-            <p>Каталог цифровой коллекции музея</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🔎</div>
-            <h3>Поиск</h3>
-            <p>Быстрый поиск по базе экспонатов</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🛠️</div>
-            <h3>Администрирование</h3>
-            <p>Управление контентом и данными</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🔐</div>
-            <h3>Авторизация</h3>
-            <p>Безопасный доступ пользователей</p>
-        </div>
-    </div>
-</section>
-
-<section class="section">
-    <h2>Архитектура</h2>
-
-    <div class="arch">
-
-        <div class="node">
-            <img src="images/wpf.png" alt="">
-            <span>WPF Client</span>
-        </div>
-
-        <div class="arrow">→</div>
-
-        <div class="node">
-            <img src="images/backend.png" alt="">
-            <span>Backend API</span>
-        </div>
-
-        <div class="arrow">→</div>
-
-        <div class="node">
-            <img src="images/sql.png" alt="">
-            <span>SQL Server</span>
-        </div>
-
-    </div>
-</section>
-
-<section class="section">
-    <h2>Скриншоты</h2>
-
-    <div class="gallery" id="galleryContainer">
-        <img src="images/screenshots/auth.png" onclick="openModal(this)">
-        <img src="images/screenshots/about.png" onclick="openModal(this)">
-        
-        <img src="images/screenshots/articles.png" onclick="openModal(this)">
-        <img src="images/screenshots/article_pdf.png" onclick="openModal(this)">
-        <img src="images/screenshots/article_txt.png" onclick="openModal(this)">
-        <img src="images/screenshots/article_docx.png" onclick="openModal(this)">
-        <img src="images/screenshots/add_article.png" onclick="openModal(this)">
-        
-        <img src="images/screenshots/exhibits.png" onclick="openModal(this)">
-        <img src="images/screenshots/exhibit_view.png" onclick="openModal(this)">
-        <img src="images/screenshots/add_exhibit.png" onclick="openModal(this)">
-        <img src="images/screenshots/delete_exhibit.png" onclick="openModal(this)">
-        
-        <img src="images/screenshots/departments.png" onclick="openModal(this)">
-        <img src="images/screenshots/department_view.png" onclick="openModal(this)">
-        <img src="images/screenshots/add_department.png" onclick="openModal(this)">
-        
-        <img src="images/screenshots/illustrations.png" onclick="openModal(this)">
-        <img src="images/screenshots/illustration_view.png" onclick="openModal(this)">
-        <img src="images/screenshots/upload_illustration.png" onclick="openModal(this)">
-        
-        <img src="images/screenshots/videos.png" onclick="openModal(this)">
-        <img src="images/screenshots/video_view.png" onclick="openModal(this)">
-        <img src="images/screenshots/upload_video.png" onclick="openModal(this)">
-    </div>
-    
-    <div style="text-align: center; margin-top: 20px;">
-        <button id="toggleGalleryBtn" class="btn primary" style="display: inline-block; cursor: pointer; border: none;">
-            Показать все (<span id="hiddenCount"></span>)
-        </button>
-    </div>
-</section>
-
-<section class="section">
-    <h2>Технологии</h2>
-
-    <div class="tags">
-        <div class="tag"><img src="images/csharp.png"><span>C#</span></div>
-        <div class="tag"><img src="images/wpf.png"><span>WPF</span></div>
-        <div class="tag"><img src="images/aspnet.png"><span>ASP.NET</span></div>
-        <div class="tag"><img src="images/sql.png"><span>SQL Server</span></div>
-    </div>
-</section>
-
-<footer>
-    © 2026 Память времён
-</footer>
-
-<!-- MODAL -->
-<div id="imgModal" class="modal">
-    <span class="close" onclick="closeModal()">&times;</span>
-    <button class="modal-prev" onclick="prevImage()">&#10094;</button>
-    <img id="modalImg" class="modal-img">
-    <button class="modal-next" onclick="nextImage()">&#10095;</button>
-</div>
-
-<script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>
